@@ -1,10 +1,14 @@
-import Section from '../components/ui/Section.jsx'
+import FinalCTA from '../components/sections/FinalCTA.jsx'
+import PageHeader from '../components/sections/PageHeader.jsx'
+import ProjectsGallery from '../components/sections/ProjectsGallery.jsx'
+import { pages } from '../data/pages.js'
 
 export default function Projects() {
   return (
-    <Section tone="paper">
-      <h1 className="text-h1 font-semibold">Projects</h1>
-      <p className="mt-6 text-stone">This page is built in Phase C.</p>
-    </Section>
+    <>
+      <PageHeader {...pages.projects} crumbs={[{ label: 'Projects', to: '/projects' }]} />
+      <ProjectsGallery showHeading={false} limit={Infinity} />
+      <FinalCTA tone="paper" />
+    </>
   )
 }
