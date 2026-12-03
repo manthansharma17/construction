@@ -37,3 +37,5 @@ export const submitLead = (payload) =>
 
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+export const img = (src, alt, width = 1200, height = 800) => ({ src, alt, width, height })
