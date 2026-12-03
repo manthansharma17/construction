@@ -1,4 +1,8 @@
 import heroImage from '../assets/images/hero.webp'
+import villaPool from '../assets/images/villa-pool.webp'
+import brickCube from '../assets/images/brick-cube.webp'
+import fireplace from '../assets/images/interior-fireplace.webp'
+import kitchenOpen from '../assets/images/kitchen-open.webp'
 import facadeWhite from '../assets/images/facade-white.webp'
 import { img } from '../lib/utils.js'
 
@@ -39,8 +43,15 @@ export const hero = {
   lines: ['We build', 'homes that', 'outlast us.'],
   highlight: 'outlast',
   sub: 'One accountable team for architecture, construction and interiors — with a fixed price and a handover date you can hold us to.',
-  image: img(heroImage, 'Modern home with glass gables glowing at dusk'),
-  video: null,
+  interval: 6000,
+  // Replace with the client's own photos, at least 1920 × 1080.
+  slides: [
+    { image: img(heroImage, 'Modern home with glass gables glowing at dusk'), caption: 'Lakeview Residence', to: '/projects/lakeview-residence' },
+    { image: img(villaPool, 'Villa terrace with a curved infinity pool'), caption: 'Courtyard Villa', to: '/projects/courtyard-villa' },
+    { image: img(fireplace, 'Living room with fireplace and white sofa'), caption: 'Hillside Home Interiors', to: '/projects/hillside-home-interiors' },
+    { image: img(brickCube, 'Cube-shaped grey brick house on a lawn'), caption: 'Brick Cube House', to: '/projects/brick-cube-house' },
+    { image: img(kitchenOpen, 'Open kitchen with a breakfast table'), caption: 'City Apartment Interiors', to: '/projects/city-apartment-interiors' },
+  ],
   trust: ['130+ families', '400+ quality checks', '1.5-year warranty'],
 }
 

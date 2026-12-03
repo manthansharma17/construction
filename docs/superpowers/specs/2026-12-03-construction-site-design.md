@@ -78,6 +78,8 @@ Rule: accent is a fill (with ink text) or appears on dark only. Highlighted word
 
 ## Motion
 
+> **Change (user request, after Phase B):** the hero is now a full-screen photo slideshow — slides cover the whole first screen, crossfade every 6s with a slow 1.08→1 zoom, white text over a dark gradient, transparent white navbar on top. Slide progress bars + pause/play (WCAG 2.2.2); no auto-advance under reduced motion; pauses when the tab is hidden. The split text/photo layout and drifting hero triangles below are superseded. Slides in `data/site.js` → `hero.slides`; client photos should be ≥1920×1080.
+
 - **Hero (ADCO-style):** full-viewport hero pinned behind the page on ≥1024px; the next section scrolls up over it ("curtain"). CSS only (`position: sticky`/fixed + stacking), off on mobile/tablet portrait and under reduced motion.
   - Headline split into lines, each slides up out of a mask on load.
   - Media (right side): photo scales 1.08 → 1 on load. Optional muted looping video set in `data/site.js`; loads after window load, poster = the photo.

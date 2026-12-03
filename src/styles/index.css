@@ -116,9 +116,15 @@
   }
 }
 
-@keyframes settle {
+@keyframes kenburns {
   from {
     transform: scale(1.08);
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
   }
 }
 

@@ -85,7 +85,7 @@ export default function Navbar() {
     <header
       className={cn(
         'sticky top-0 z-50 transition-[transform,background-color,box-shadow] duration-300 ease-out-expo',
-        solid ? 'bg-white shadow-nav' : 'bg-transparent',
+        solid ? 'bg-white text-ink shadow-nav' : 'bg-transparent text-white',
         hidden && '-translate-y-full',
       )}
     >
