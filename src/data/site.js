@@ -10,7 +10,7 @@ export const site = {
   name: '[Company Name]',
   shortName: '[Company]',
   city: '[City]',
-  url: 'https://www.example.com',
+  url: 'https://construction-sigma-rosy.vercel.app',
   tagline: 'Home construction, design and interiors',
   description: 'Architecture, construction, interiors, renovation, extensions and prefab homes — one team, one fixed price, one handover date.',
   phone: '9876543210',
