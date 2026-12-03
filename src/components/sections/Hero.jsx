@@ -67,7 +67,7 @@ export default function Hero() {
         <div aria-hidden="true" className="absolute inset-0 z-[2] bg-[linear-gradient(180deg,rgb(17_17_17/0.45)_0%,rgb(17_17_17/0)_30%,rgb(17_17_17/0.25)_55%,rgb(17_17_17/0.85)_100%)] md:bg-[linear-gradient(180deg,rgb(17_17_17/0.4)_0%,rgb(17_17_17/0)_25%,rgb(17_17_17/0)_45%,rgb(17_17_17/0.8)_100%),linear-gradient(90deg,rgb(17_17_17/0.55)_0%,rgb(17_17_17/0)_65%)]" />
       </div>
 
-      <Container className="on-dark relative z-10 flex h-full flex-col justify-end pt-24 pb-40 md:justify-center md:pt-20 md:pb-40.5">
+      <Container className="on-dark relative z-10 flex h-full flex-col justify-end pt-24 pb-40 md:justify-center md:pt-20 md:pb-38">
         <div className="max-w-2xl">
           <p className={cn('flex items-center gap-3 text-eyebrow font-semibold uppercase text-accent', fadeUp)}>
             <span aria-hidden="true" className="h-0.5 w-8 bg-accent" />
