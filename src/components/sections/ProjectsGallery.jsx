@@ -36,7 +36,14 @@ export function ProjectCard({ project, onOpen }) {
   )
 }
 
-export default function ProjectsGallery({ limit = 6, service, showFilter = !service, showFeatured = true, showHeading = true, tone = 'white' }) {
+const defaultHeading = {
+  eyebrow: 'Our work',
+  title: 'Homes we’ve built, and the families in them',
+  highlight: 'built',
+  intro: 'A few recent projects across all six services. Tap a photo to see more.',
+}
+
+export default function ProjectsGallery({ heading = defaultHeading, limit = 6, service, showFilter = !service, showFeatured = true, showHeading = true, tone = 'white' }) {
   const [filter, setFilter] = useState(service ?? 'all')
   const [lightbox, setLightbox] = useState(null)
 
@@ -49,13 +56,7 @@ export default function ProjectsGallery({ limit = 6, service, showFilter = !serv
     <Section tone={tone} aria-labelledby={showHeading ? 'projects-title' : undefined} aria-label={showHeading ? undefined : 'Projects'}>
       {showHeading && (
         <Reveal className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading
-            id="projects-title"
-            eyebrow="Our work"
-            title="Homes we’ve built, and the families in them"
-            highlight="built"
-            intro="A few recent projects across all six services. Tap a photo to see more."
-          />
+          <SectionHeading id="projects-title" {...heading} />
           {limit < filtered.length && <Button to="/projects" variant="outline" icon={ArrowRight}>All projects</Button>}
         </Reveal>
       )}

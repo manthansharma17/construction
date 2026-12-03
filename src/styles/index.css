@@ -193,3 +193,12 @@ html[data-preloading] #main * {
     --hole: 115%;
   }
 }
+
+@keyframes wipe-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

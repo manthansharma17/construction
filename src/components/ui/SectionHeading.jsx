@@ -23,7 +23,7 @@ export function Highlight({ text, highlight, sweep }) {
 
 const ease = 'transition-[opacity,transform] ease-out-expo'
 
-export default function SectionHeading({ eyebrow, title, highlight, intro, align = 'left', as: Tag = 'h2', id, dark = false, className, children }) {
+export default function SectionHeading({ eyebrow, title, highlight, intro, align = 'left', as: Tag = 'h2', size = 'h2', id, dark = false, className, children }) {
   const center = align === 'center'
   const [ref, inView] = useInView()
   const shown = inView || prefersReducedMotion()
@@ -36,7 +36,7 @@ export default function SectionHeading({ eyebrow, title, highlight, intro, align
           <span className={cn('delay-150 duration-700', ease, !shown && '-translate-x-3 opacity-0')}>{eyebrow}</span>
         </p>
       )}
-      <Tag id={id} className={cn('-mb-[0.12em] overflow-hidden pb-[0.12em] text-h2 font-semibold text-balance', eyebrow && 'mt-4')}>
+      <Tag id={id} className={cn('-mb-[0.12em] overflow-hidden pb-[0.12em] font-semibold text-balance', size === 'h1' ? 'text-h1' : 'text-h2', eyebrow && 'mt-4')}>
         <span data-reveal="title" className={cn('block delay-100 duration-1000', ease, !shown && 'translate-y-full')}>
           <Highlight text={title} highlight={highlight} sweep={shown} />
         </span>
