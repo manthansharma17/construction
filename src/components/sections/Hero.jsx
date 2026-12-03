@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowRight, ArrowUpRight, Check, Pause, Play } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react'
 import { hero, site } from '../../data/site.js'
 import { WhatsApp } from '../../lib/icons.jsx'
 import { useQuote } from '../../lib/quote.jsx'
@@ -44,7 +44,7 @@ export default function Hero() {
     <section
       aria-labelledby="hero-title"
       aria-roledescription="carousel"
-      className="relative -mt-16 h-svh min-h-[36rem] overflow-hidden bg-ink text-white md:-mt-20 md:h-[calc(100svh-2.5rem)] lg:sticky lg:top-0 motion-reduce:static"
+      className="relative -mt-16 h-svh min-h-[36rem] overflow-hidden bg-ink text-white md:-mt-20 lg:sticky lg:top-0 motion-reduce:static"
     >
       <div className="absolute inset-0">
         {slides.map((slide, i) => (
@@ -64,17 +64,16 @@ export default function Hero() {
             />
           </div>
         ))}
-        <div aria-hidden="true" className="absolute inset-0 z-[2] bg-ink/55 md:bg-transparent md:bg-[linear-gradient(90deg,rgb(17_17_17/0.85)_0%,rgb(17_17_17/0.55)_45%,rgb(17_17_17/0.15)_100%)]" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 z-[2] h-48 bg-gradient-to-t from-ink/70 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-0 z-[2] bg-[linear-gradient(180deg,rgb(17_17_17/0.45)_0%,rgb(17_17_17/0)_30%,rgb(17_17_17/0.25)_55%,rgb(17_17_17/0.85)_100%)] md:bg-[linear-gradient(180deg,rgb(17_17_17/0.4)_0%,rgb(17_17_17/0)_25%,rgb(17_17_17/0)_45%,rgb(17_17_17/0.8)_100%),linear-gradient(90deg,rgb(17_17_17/0.55)_0%,rgb(17_17_17/0)_65%)]" />
       </div>
 
-      <Container className="on-dark relative z-10 flex h-full flex-col justify-center pt-16 pb-36 md:pt-20 md:pb-32">
-        <div className="max-w-3xl">
+      <Container className="on-dark relative z-10 flex h-full flex-col justify-end pt-24 pb-40 md:pb-32">
+        <div className="max-w-2xl">
           <p className={cn('flex items-center gap-3 text-eyebrow font-semibold uppercase text-accent', fadeUp)}>
             <span aria-hidden="true" className="h-0.5 w-8 bg-accent" />
             {hero.eyebrow}
           </p>
-          <h1 id="hero-title" className="mt-6 text-display font-semibold">
+          <h1 id="hero-title" className="mt-6 text-hero font-semibold">
             {hero.lines.map((line, i) => (
               <span key={line} className="-mb-[0.1em] block overflow-hidden pb-[0.1em]">
                 <span className="block animate-[line-up_900ms_var(--ease-out-expo)_both]" style={{ animationDelay: `${150 + i * 120}ms` }}>
@@ -84,26 +83,27 @@ export default function Hero() {
               </span>
             ))}
           </h1>
-          <p className={cn('mt-8 max-w-xl text-white/80 [animation-delay:600ms]', fadeUp)}>{hero.sub}</p>
-          <div className={cn('mt-10 flex flex-wrap gap-4 [animation-delay:700ms]', fadeUp)}>
+          <p className={cn('mt-6 max-w-md text-white/80 [animation-delay:500ms]', fadeUp)}>{hero.sub}</p>
+          <div className={cn('mt-8 flex flex-wrap gap-3 [animation-delay:650ms]', fadeUp)}>
             <Button size="lg" icon={ArrowRight} onClick={() => open()}>Get Estimate</Button>
-            <Button size="lg" variant="outline" icon={WhatsApp} iconPosition="left" href={waLink(site.whatsapp, site.whatsappMessage)} className="border-white/40 hover:border-white">
-              WhatsApp us
-            </Button>
+            <div className="hidden sm:block">
+              <Button
+                size="lg"
+                variant="outline"
+                icon={WhatsApp}
+                iconPosition="left"
+                href={waLink(site.whatsapp, site.whatsappMessage)}
+                className="border-white/25 bg-white/10 backdrop-blur-md hover:border-white/50 hover:bg-white/15"
+              >
+                WhatsApp
+              </Button>
+            </div>
           </div>
-          <ul className={cn('mt-10 flex flex-wrap gap-x-8 gap-y-3 text-small text-white/75 [animation-delay:800ms]', fadeUp)}>
-            {hero.trust.map((t) => (
-              <li key={t} className="flex items-center gap-2">
-                <Check aria-hidden="true" className="size-4 text-accent" />
-                {t}
-              </li>
-            ))}
-          </ul>
         </div>
       </Container>
 
       <Container className="on-dark absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-6 pb-24 md:pb-10">
-        <Link to={current.to} className="group/cap hidden items-center gap-2 text-small text-white/80 transition-colors hover:text-white sm:flex" aria-live={playing ? 'off' : 'polite'}>
+        <Link to={current.to} className="group/cap hidden items-center gap-2 rounded-full border border-white/20 bg-white/10 py-2 pr-4 pl-5 text-small text-white/80 backdrop-blur-md transition-colors hover:text-white sm:flex" aria-live={playing ? 'off' : 'polite'}>
           <span className="text-white/50">Project</span>
           <span key={active} className="animate-[fade-in_600ms_ease-out_both] font-medium">{current.caption}</span>
           <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover/cap:translate-x-0.5 group-hover/cap:-translate-y-0.5" />
@@ -135,7 +135,7 @@ export default function Hero() {
             type="button"
             onClick={toggle}
             aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
-            className="grid size-10 place-items-center rounded-full border border-white/30 transition-colors hover:border-white"
+            className="grid size-10 place-items-center rounded-full border border-white/20 bg-white/10 backdrop-blur-md transition-colors hover:border-white/50"
           >
             {playing ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
           </button>

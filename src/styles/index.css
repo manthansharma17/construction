@@ -21,6 +21,9 @@
   --text-display: clamp(2.75rem, 1.6rem + 5vw, 6rem);
   --text-display--line-height: 1;
   --text-display--letter-spacing: -0.035em;
+  --text-hero: clamp(2.5rem, 1.3rem + 4.4vw, 5.25rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.035em;
   --text-h1: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
   --text-h1--line-height: 1.05;
   --text-h1--letter-spacing: -0.03em;

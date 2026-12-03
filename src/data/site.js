@@ -40,9 +40,9 @@ export const site = {
 
 export const hero = {
   eyebrow: 'Design · Build · Interiors',
-  lines: ['We build', 'homes that', 'outlast us.'],
+  lines: ['Homes built to', 'outlast us.'],
   highlight: 'outlast',
-  sub: 'One accountable team for architecture, construction and interiors — with a fixed price and a handover date you can hold us to.',
+  sub: 'Architecture, construction and interiors — one team, one fixed price, one handover date.',
   interval: 6000,
   // Replace with the client's own photos, at least 1920 × 1080.
   slides: [
@@ -52,7 +52,6 @@ export const hero = {
     { image: img(brickCube, 'Cube-shaped grey brick house on a lawn'), caption: 'Brick Cube House', to: '/projects/brick-cube-house' },
     { image: img(kitchenOpen, 'Open kitchen with a breakfast table'), caption: 'City Apartment Interiors', to: '/projects/city-apartment-interiors' },
   ],
-  trust: ['130+ families', '400+ quality checks', '1.5-year warranty'],
 }
 
 export const pillars = [
