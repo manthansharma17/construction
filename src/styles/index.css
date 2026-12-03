@@ -102,3 +102,40 @@
     transform: translateY(16px) scale(0.98);
   }
 }
+
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes drift-1 {
+  50% {
+    transform: translate(-32px, 24px) rotate(-8deg);
+  }
+}
+
+@keyframes drift-2 {
+  50% {
+    transform: translate(16px, 32px) rotate(15deg);
+  }
+}
+
+@keyframes drift-3 {
+  50% {
+    transform: translate(24px, -16px) rotate(6deg);
+  }
+}

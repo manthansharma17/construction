@@ -107,7 +107,9 @@ export default function Navbar() {
             <Phone aria-hidden="true" className="size-4" />
             {site.phoneDisplay}
           </a>
-          <Button onClick={openQuote} className="hidden md:inline-flex">Get Estimate</Button>
+          <div className="hidden md:block">
+            <Button onClick={openQuote}>Get Estimate</Button>
+          </div>
           <button
             type="button"
             onClick={() => setMenuOpen(true)}

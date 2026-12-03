@@ -6,7 +6,7 @@ export function Highlight({ text, highlight }) {
   return (
     <>
       {text.slice(0, at)}
-      <mark className="bg-[linear-gradient(transparent_60%,var(--color-accent)_60%,var(--color-accent)_92%,transparent_92%)] px-[0.06em] text-inherit [box-decoration-break:clone]">
+      <mark className="bg-transparent bg-[linear-gradient(transparent_60%,var(--color-accent)_60%,var(--color-accent)_92%,transparent_92%)] px-[0.06em] text-inherit [box-decoration-break:clone]">
         {highlight}
       </mark>
       {text.slice(at + highlight.length)}
