@@ -77,12 +77,11 @@ tests/          Tests, mirroring src/
 
 ## Deployment
 
-Run `npm run build` and upload the `dist/` folder to any static host.
+The site is deployed on [Vercel](https://vercel.com). Every push to `main` triggers a new deploy.
 
-This is a single-page app, so the host must send every URL to `index.html`. Otherwise links like `/services/interiors` will 404 when opened directly.
+`vercel.json` is already set up. It sends every URL to `index.html`, so links like `/services/interiors` work when opened directly. It also caches the hashed files in `/assets` for a year.
 
-- **Netlify:** add `public/_redirects` containing `/* /index.html 200`
-- **Vercel:** add `vercel.json` containing `{ "rewrites": [{ "source": "/(.*)", "destination": "/" }] }`
+To deploy somewhere else, run `npm run build` and upload the `dist/` folder. The host must also send every URL to `index.html`. On Netlify, for example, add `public/_redirects` containing `/* /index.html 200`.
 
 ## Not done yet
 
