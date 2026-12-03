@@ -1,11 +1,16 @@
+import About from '../components/sections/About.jsx'
 import Hero from '../components/sections/Hero.jsx'
+import Stats from '../components/sections/Stats.jsx'
+import ValuePillars from '../components/sections/ValuePillars.jsx'
 
 export default function Home() {
   return (
     <>
       <Hero />
       <div className="relative z-10 bg-white shadow-[0_-24px_48px_-24px_rgb(17_17_17/0.18)]">
-        <div className="h-[150svh]" />
+        <Stats />
+        <ValuePillars />
+        <About />
       </div>
     </>
   )
