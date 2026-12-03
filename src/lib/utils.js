@@ -34,3 +34,6 @@ export const submitLead = (payload) =>
     console.info('lead', payload)
     setTimeout(() => resolve({ ok: true }), 600)
   })
+
+export const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches

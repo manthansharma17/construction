@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const supported = () => typeof window !== 'undefined' && 'IntersectionObserver' in window
+const supported = () => typeof window !== 'undefined' && typeof window.IntersectionObserver === 'function'
 
 export function useInView({ rootMargin = '0px 0px -10% 0px', threshold = 0.15, once = true } = {}) {
   const ref = useRef(null)
