@@ -6,7 +6,7 @@ import { cn } from '../../lib/utils.js'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-export default function Modal({ open, onClose, title, hideTitle = false, dark = false, className, children }) {
+export default function Modal({ open, onClose, title, hideTitle = false, dark = false, fullscreen = false, className, children }) {
   const titleId = useId()
   const panel = useRef(null)
   const closeRef = useRef(onClose)
@@ -48,7 +48,7 @@ export default function Modal({ open, onClose, title, hideTitle = false, dark = 
   if (!open) return null
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-6">
+    <div className={cn('fixed inset-0 z-[100] flex justify-center', !fullscreen && 'items-end sm:items-center sm:p-6')}>
       <div aria-hidden="true" onClick={onClose} className="absolute inset-0 animate-[fade-in_300ms_var(--ease-out-expo)_both] bg-ink/70 backdrop-blur-sm" />
       <div
         ref={panel}
@@ -57,7 +57,8 @@ export default function Modal({ open, onClose, title, hideTitle = false, dark = 
         aria-labelledby={titleId}
         tabIndex={-1}
         className={cn(
-          'relative max-h-[92svh] w-full animate-[modal-in_400ms_var(--ease-out-expo)_both] overflow-y-auto rounded-t-card p-6 outline-none sm:max-w-xl sm:rounded-card md:p-10',
+          'relative w-full animate-[modal-in_400ms_var(--ease-out-expo)_both] overflow-y-auto outline-none',
+          fullscreen ? 'h-full p-4' : 'max-h-[92svh] rounded-t-card p-6 sm:max-w-xl sm:rounded-card md:p-10',
           dark ? 'on-dark bg-ink text-white' : 'bg-white text-ink',
           className,
         )}

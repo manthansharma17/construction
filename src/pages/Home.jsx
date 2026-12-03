@@ -1,3 +1,13 @@
+import Section from '../components/ui/Section.jsx'
+import SectionHeading from '../components/ui/SectionHeading.jsx'
+
 export default function Home() {
-  return <h1 className="p-8 text-h1 font-semibold">Home</h1>
+  return (
+    <>
+      <Section tone="paper" className="min-h-[70svh]">
+        <SectionHeading as="h1" eyebrow="Phase A preview" title="Layout, tokens and components are ready" highlight="ready" intro="Home sections arrive in Phase B. Scroll to see the navbar hide and show, the sticky estimate buttons, and the footer." />
+      </Section>
+      <Section><div className="h-[120svh]" /></Section>
+    </>
+  )
 }
