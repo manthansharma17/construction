@@ -1,3 +1,4 @@
+import Meta from '../components/layout/Meta.jsx'
 import About from '../components/sections/About.jsx'
 import Comparison from '../components/sections/Comparison.jsx'
 import FAQ from '../components/sections/FAQ.jsx'
@@ -15,6 +16,7 @@ import ValuePillars from '../components/sections/ValuePillars.jsx'
 export default function Home() {
   return (
     <>
+      <Meta />
       <Hero />
       <div className="relative z-10 bg-white shadow-[0_-24px_48px_-24px_rgb(17_17_17/0.18)]">
         <Stats />

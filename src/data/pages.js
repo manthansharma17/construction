@@ -32,6 +32,8 @@ export const pages = {
     formIntro: 'Takes under a minute, with no obligation.',
     detailsTitle: 'Contact details',
     mapTitle: 'Map showing our office location',
+    showMap: 'Show map',
+    openMap: 'Open in Google Maps',
   },
   project: {
     factsLabel: 'Project facts',

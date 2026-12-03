@@ -53,7 +53,8 @@ export default function ProjectsGallery({ heading = defaultHeading, limit = 6, s
   const shown = filtered.slice(0, limit)
 
   return (
-    <Section tone={tone} aria-labelledby={showHeading ? 'projects-title' : undefined} aria-label={showHeading ? undefined : 'Projects'}>
+    <Section tone={tone} aria-labelledby="projects-title">
+      {!showHeading && <h2 id="projects-title" className="sr-only">Projects</h2>}
       {showHeading && (
         <Reveal className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading id="projects-title" {...heading} />

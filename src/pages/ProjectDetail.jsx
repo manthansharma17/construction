@@ -1,3 +1,4 @@
+import Meta from '../components/layout/Meta.jsx'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowRight, Expand } from 'lucide-react'
@@ -36,6 +37,7 @@ export default function ProjectDetail() {
 
   return (
     <>
+      <Meta title={project.title} description={project.summary} image={project.cover.src} />
       <PageHeader
         eyebrow={service?.title}
         title={project.title}

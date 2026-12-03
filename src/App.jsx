@@ -1,4 +1,5 @@
 import Footer from './components/layout/Footer.jsx'
+import { BusinessSchema } from './components/layout/Meta.jsx'
 import Navbar from './components/layout/Navbar.jsx'
 import PageTransition from './components/layout/PageTransition.jsx'
 import Preloader from './components/layout/Preloader.jsx'
@@ -12,6 +13,7 @@ export default function App() {
       <a href="#main" className="sr-only z-[200] rounded-full bg-accent px-6 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-4 focus:left-4">
         Skip to content
       </a>
+      <BusinessSchema />
       <Preloader />
       <TopBar />
       <Navbar />

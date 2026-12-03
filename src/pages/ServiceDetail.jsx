@@ -1,3 +1,4 @@
+import Meta from '../components/layout/Meta.jsx'
 import { useParams } from 'react-router'
 import { ArrowRight, Check } from 'lucide-react'
 import FAQ from '../components/sections/FAQ.jsx'
@@ -30,6 +31,7 @@ export default function ServiceDetail() {
 
   return (
     <>
+      <Meta title={service.title} description={service.summary} image={service.image.src} />
       <PageHeader
         eyebrow={service.tagline}
         title={service.title}

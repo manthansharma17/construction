@@ -4,7 +4,7 @@ import { useLockBody } from '../../hooks/useLockBody.js'
 import { cn, prefersReducedMotion } from '../../lib/utils.js'
 import { LogoMark } from './Logo.jsx'
 
-const MIN_MS = 1400
+const MIN_MS = 900
 const EXIT_MS = 900
 
 export function WaveMark({ className }) {

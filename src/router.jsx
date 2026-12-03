@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import { createBrowserRouter } from 'react-router'
 import App from './App.jsx'
+import Home from './pages/Home.jsx'
 
 const page = (load) => {
   const Page = lazy(load)
@@ -12,7 +13,7 @@ export const routes = [
     path: '/',
     element: <App />,
     children: [
-      { index: true, element: page(() => import('./pages/Home.jsx')) },
+      { index: true, element: <Home /> },
       { path: 'about', element: page(() => import('./pages/About.jsx')) },
       { path: 'services', element: page(() => import('./pages/Services.jsx')) },
       { path: 'services/:slug', element: page(() => import('./pages/ServiceDetail.jsx')) },

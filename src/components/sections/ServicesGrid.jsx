@@ -38,7 +38,8 @@ export function ServiceCard({ service }) {
 
 export default function ServicesGrid({ limit = services.length, tone = 'paper', showHeading = true, showAllLink = false }) {
   return (
-    <Section tone={tone} aria-labelledby={showHeading ? 'services-title' : undefined} aria-label={showHeading ? undefined : 'Services'}>
+    <Section tone={tone} aria-labelledby="services-title">
+      {!showHeading && <h2 id="services-title" className="sr-only">Services</h2>}
       {showHeading && (
         <Reveal className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading
