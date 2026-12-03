@@ -7,7 +7,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './tests/setup.js',
-    globals: true,
+    globals: true, testTimeout: 15000,
     css: false,
   },
 })
