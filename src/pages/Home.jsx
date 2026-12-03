@@ -2,6 +2,7 @@ import About from '../components/sections/About.jsx'
 import Hero from '../components/sections/Hero.jsx'
 import Stats from '../components/sections/Stats.jsx'
 import Process from '../components/sections/Process.jsx'
+import ProjectsGallery from '../components/sections/ProjectsGallery.jsx'
 import ServicesGrid from '../components/sections/ServicesGrid.jsx'
 import ValuePillars from '../components/sections/ValuePillars.jsx'
 
@@ -15,6 +16,7 @@ export default function Home() {
         <About />
         <ServicesGrid />
         <Process />
+        <ProjectsGallery />
       </div>
     </>
   )
